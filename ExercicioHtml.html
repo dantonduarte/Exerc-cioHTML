@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Pedido Avançado (HTML Puro)</title>
+</head>
+<body bgcolor="#F0F0F0">
+
+<form action="/submit-pedido" method="post" enctype="multipart/form-data">
+
+    <center>
+    <table border="0" cellpadding="15" cellspacing="0" width="600" bgcolor="#FFFFFF">
+    <tr>
+    <td>
+
+    <fieldset style="border: 2px solid #555555; padding: 10px;">
+        <legend><b> Informações do Cliente</b></legend>
+
+        <label for="nome_completo"><b>Nome Completo:</b></label>
+        <input
+            type="text"
+            id="nome_completo"
+            name="nome_completo"
+            required
+            size="50"
+            placeholder="Seu nome e sobrenome"
+            autocomplete="name"
+        >
+        <br><br>
+
+        <label for="email"><b>Email:</b></label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            size="50"
+            placeholder="exemplo@dominio.com"
+            autocomplete="email"
+        >
+        <br><br>
+
+        <label for="telefone"><b>Telefone:</b></label>
+        <input
+            type="tel"
+            id="telefone"
+            name="telefone"
+            required
+            size="50"
+            pattern="\([0-9]{2}\) [0-9]{5}-[0-9]{4}"
+            title="Formato: (XX) XXXXX-XXXX (apenas números, parênteses e hífen)"
+            placeholder="(99) 99999-9999"
+        >
+        <br><br>
+
+        <label for="senha"><b>Senha de Acesso (para clientes novos):</b></label>
+        <input
+            type="password"
+            id="senha"
+            name="senha"
+            minlength="8"
+            required
+            size="50"
+            autocomplete="new-password"
+            pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}"
+            title="A senha deve ter 8+ caracteres, com pelo menos uma letra maiúscula, uma minúscula e um dígito."
+        >
+        <br><br>
+
+        <label for="site"><b>Site (Opcional):</b></label>
+        <input
+            type="url"
+            id="site"
+            name="site"
+            size="50"
+            placeholder="https://www.seu-site.com.br"
+        >
+
+    </fieldset>
+
+    <br><hr><br> <fieldset style="border: 2px solid #555555; padding: 10px;">
+        <legend><b> Detalhes do Pedido</b></legend>
+
+        <label for="cor_preferencial"><b>Cor Preferencial do Produto:</b></label>
+        <input
+            type="color"
+            id="cor_preferencial"
+            name="cor_preferencial"
+            value="#007bff"
+        >
+        <br><br>
+
+        <label for="data_entrega"><b>Data e Hora de Entrega:</b></label>
+        <input
+            type="datetime-local"
+            id="data_entrega"
+            name="data_entrega"
+            required
+            min="2026-01-01T00:00"
+            max="2026-12-31T23:59"
+            value="2026-06-15T10:00"
+        >
+        <br>
+        <small>Restrição: Entre 01/01/2026 e 31/12/2026.</small>
+        <br><br>
+
+        <label for="quantidade"><b>Quantidade de Itens:</b> <output for="quantidade" id="quantidade_output">5</output></label>
+        <input
+            type="range"
+            id="quantidade"
+            name="quantidade"
+            min="1"
+            max="10"
+            value="5"
+            oninput="document.getElementById('quantidade_output').value = this.value"
+        >
+        <br><br>
+
+        <label for="modelo_produto"><b>Modelo de Produto:</b></label>
+        <input
+            type="text"
+            list="modelos"
+            id="modelo_produto"
+            name="modelo_produto"
+            required
+            size="50"
+            placeholder="Selecione ou digite um modelo"
+        >
+        <datalist id="modelos">
+            <option value="Laptop Pro"></option>
+            <option value="Tablet Slim"></option>
+            <option value="Smartwatch X"></option>
+            <option value="Monitor UltraWide"></option>
+        </datalist>
+        <br><br>
+
+        <label for="comprovante"><b>5. Comprovante de Compra (Upload):</b></label>
+        <input
+            type="file"
+            id="comprovante"
+            name="comprovante"
+            required
+            accept=".jpg, .png, .pdf"
+        >
+        <br>
+        <small>Arquivos permitidos: JPG, PNG, PDF.</small>
+
+
+    </fieldset>
+
+    <br><hr><br>
+
+    <fieldset style="border: 2px solid #555555; padding: 10px;">
+        <legend><b> Opções de Envio</b></legend>
+
+        <p><b>Tipo de Envio:</b></p>
+        <input type="radio" id="envio_normal" name="tipo_envio" value="normal" checked required>
+        <label for="envio_normal">Envio Normal</label>
+        &nbsp;&nbsp;&nbsp; <input type="radio" id="envio_expresso" name="tipo_envio" value="expresso" required>
+        <label for="envio_expresso">Envio Expresso</label>
+
+        <br><br>
+
+        <label for="comentarios"><b>Comentários Adicionais:</b></label>
+        <br>
+        <textarea
+            id="comentarios"
+            name="comentarios"
+            rows="4"
+            cols="50"
+            maxlength="300"
+            minlength="10"
+            placeholder="Detalhes sobre o pedido ou entrega (mínimo 10, máximo 300 caracteres)"
+        ></textarea>
+        <br>
+        <small>Mínimo 10, Máximo 300 caracteres.</small>
+    </fieldset>
+
+    <br><hr><br>
+
+    <fieldset style="border: 2px solid #555555; padding: 10px;">
+        <legend><b> Finalização</b></legend>
+
+        <input
+            type="checkbox"
+            id="termos"
+            name="termos"
+            value="concordo"
+            required
+        >
+        <label for="termos">Eu concordo com os <b>Termos de Serviço</b>.</label>
+
+        <br><br>
+
+        <button type="submit" style="background-color: #0077AA; color: white; padding: 10px; border: 1px solid #333333;">
+            <b>Finalizar Pedido</b>
+        </button>
+    </fieldset>
+
+    </td>
+    </tr>
+    </table>
+    </center>
+
+</form>
+
+</body>
+</html>
